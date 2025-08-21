@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: caixa_emprestimos_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: caixa_emprestimos
+      MYSQL_USER: caixa_user
+      MYSQL_PASSWORD: caixa_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - caixa_network
+
+  api:
+    build: .
+    container_name: caixa_emprestimos_api
+    environment:
+      DATABASE_URL: mysql+pymysql://caixa_user:caixa_password@mysql:3306/caixa_emprestimos
+      SECRET_KEY: production-secret-key
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mysql
+    networks:
+      - caixa_network
+
+volumes:
+  mysql_data:
+
+networks:
+  caixa_network:
+    driver: bridge
