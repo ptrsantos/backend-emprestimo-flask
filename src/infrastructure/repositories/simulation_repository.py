@@ -4,13 +4,21 @@ from ..database.models import db, SimulationModel
 from ...domain.entities.simulation import SimulationResult
 
 class SimulationRepository:
-    def save(self, simulation_result: SimulationResult, valor_desejado: float, prazo: int, produto_id: int):
+    def save(self, simulation_result, valor_desejado: float, prazo: int, produto_id: int):
+        # Aceita tanto SimulationResult quanto dict
+        if hasattr(simulation_result, 'to_dict'):
+            resultado_json = json.dumps(simulation_result.to_dict())
+            id_simulacao = simulation_result.id_simulacao
+        else:
+            resultado_json = json.dumps(simulation_result)
+            id_simulacao = simulation_result.get('idSimulacao', 0)
+            
         simulation = SimulationModel(
-            id_simulacao=simulation_result.id_simulacao,
+            id_simulacao=id_simulacao,
             produto_id=produto_id,
             valor_desejado=valor_desejado,
             prazo=prazo,
-            resultado_json=json.dumps(simulation_result.to_dict())
+            resultado_json=resultado_json
         )
         db.session.add(simulation)
         db.session.commit()

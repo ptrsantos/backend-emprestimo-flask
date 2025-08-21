@@ -40,3 +40,9 @@ class ProductRepository:
             db.session.commit()
             return True
         return False
+    
+    def find_valid_product(self, valor_desejado: float, prazo: int) -> Optional[Product]:
+        # Implementação simplificada - retorna o primeiro produto disponível
+        # Na implementação real, deveria verificar regras de negócio
+        products = self.get_all()
+        return products[0] if products else None

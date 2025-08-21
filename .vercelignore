@@ -1,0 +1,11 @@
+instance/
+*.db
+__pycache__/
+*.pyc
+.env.local
+docker-compose.yml
+Dockerfile
+*.bat
+test_*.py
+debug_*.py
+check_*.py
